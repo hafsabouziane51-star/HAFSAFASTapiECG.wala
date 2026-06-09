@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ecg-digitizer
+    runtime: python
+    buildCommand: |
+      apt-get update && apt-get install -y poppler-utils && apt-get clean
+      pip install --upgrade pip
+      cd ecgtizer-main && pip install -r requirements.txt
+    startCommand: cd ecgtizer-main && uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
